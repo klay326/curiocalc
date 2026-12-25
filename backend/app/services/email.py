@@ -13,10 +13,15 @@ from app.config import settings
 logger = logging.getLogger(__name__)
 
 
+def email_configured() -> bool:
+    """True when SMTP has everything it needs to send. Without this, emails are silently skipped."""
+    return bool(settings.SMTP_HOST and settings.SMTP_USER and settings.SMTP_PASSWORD)
+
+
 async def _send_to(to_email: str, subject: str, html: str) -> None:
     """Fire-and-forget email to an arbitrary address."""
-    if not settings.SMTP_HOST or not settings.SMTP_USER:
-        logger.debug("Email not configured — skipping: %s", subject)
+    if not email_configured():
+        logger.warning("Email not configured — skipping: %s", subject)
         return
 
     def _send() -> None:

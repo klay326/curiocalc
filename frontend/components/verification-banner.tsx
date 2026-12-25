@@ -11,6 +11,7 @@ export function VerificationBanner() {
   const [dismissed, setDismissed] = useState(true); // start hidden to avoid flash
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user || user.is_verified) return;
@@ -35,10 +36,11 @@ export function VerificationBanner() {
 
   const sendVerification = async () => {
     setSending(true);
+    setError(null);
     try {
       await api.auth.sendVerification();
       setSent(true);
-    } catch { /* ignore */ }
+    } catch (e) { setError(e instanceof Error ? e.message : "Couldn't send the email."); }
     finally { setSending(false); }
   };
 
@@ -46,7 +48,7 @@ export function VerificationBanner() {
     <div className="bg-amber-400/10 border-b border-amber-400/20 px-4 py-2 flex items-center gap-3">
       <span className="text-amber-400 text-sm flex-shrink-0">✉</span>
       <p className="text-xs font-mono text-amber-300/80 flex-1 min-w-0">
-        Please verify your email address to unlock all features.
+        {error ?? 'Please verify your email address.'}
       </p>
       {sent ? (
         <span className="text-xs font-mono text-amber-400 flex-shrink-0">Email sent ✓</span>

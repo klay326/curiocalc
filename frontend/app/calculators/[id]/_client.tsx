@@ -282,7 +282,21 @@ export default function CalculatorPage() {
                 onClick={() => setLightboxOpen(true)}
               />
             ) : (
-              <span className="text-8xl opacity-10 select-none">🧮</span>
+              <div className="flex flex-col items-center gap-3 px-6 text-center">
+                <span className="text-7xl opacity-10 select-none">🧮</span>
+                <p className="text-sm font-mono text-zinc-400">No photo yet. Own one?</p>
+                {user ? (
+                  <button onClick={() => setShowSubmitPhoto(true)}
+                    className="px-4 py-2 bg-amber-400 text-zinc-950 rounded-lg font-mono text-sm font-bold hover:bg-amber-300 transition-colors">
+                    📷 Add a photo
+                  </button>
+                ) : (
+                  <Link href="/login"
+                    className="px-4 py-2 border border-amber-400/40 text-amber-400 rounded-lg font-mono text-sm hover:border-amber-400 transition-colors">
+                    Sign in to add a photo
+                  </Link>
+                )}
+              </div>
             )}
             {/* Admin: remove button with inline confirmation */}
             {user?.is_superuser && calc.images[activeImg] && (

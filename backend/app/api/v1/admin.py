@@ -19,6 +19,7 @@ from app.models.image_submission import ImageSubmission
 from app.models.user import User
 from app.schemas.calculator import CalculatorPublic
 from app.schemas.user import UserAdminEntry, UserAdminUpdate
+from app.services.email import email_configured
 from app.services.triage import Candidate, triage
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -607,7 +608,7 @@ async def bulk_reject_submissions(
 @router.get("/email-status")
 async def email_status(_: User = Depends(get_current_superuser)):
     """Return whether SMTP is configured and what sender address is set."""
-    configured = bool(settings.SMTP_HOST and settings.SMTP_USER and settings.SMTP_PASSWORD)
+    configured = email_configured()
     return {
         "configured": configured,
         "smtp_host": settings.SMTP_HOST or None,

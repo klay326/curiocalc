@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Seed 85 Casio calculators into the CurioCalc database."""
 import asyncio
+import os
 import sys
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
@@ -9,7 +10,7 @@ from sqlalchemy import select, text
 sys.path.insert(0, "/app")
 from app.models.calculator import Calculator
 
-DATABASE_URL = "postgresql+asyncpg://curiocalc:d5eea1a5ad158fa4e6309ea1ee8b581b@postgres:5432/curiocalc"
+DATABASE_URL = os.environ["DATABASE_URL"]  # never hardcode this: the repo is public
 
 # calc_type normalisation map
 TYPE_MAP = {

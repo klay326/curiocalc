@@ -17,7 +17,7 @@ from app.services.auth import (
     hash_password,
     verify_password,
 )
-from app.services.email import notify_new_user, send_password_reset_email, send_verification_email
+from app.services.email import email_configured, notify_new_user, send_password_reset_email, send_verification_email
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -103,6 +103,12 @@ async def refresh(payload: RefreshRequest, db: AsyncSession = Depends(get_db)):
 
 # ── Password reset ────────────────────────────────────────────────────────────
 
+def _require_email() -> None:
+    """Fail loudly instead of telling someone an email is on its way when it can't be sent."""
+    if not email_configured():
+        raise HTTPException(status_code=503, detail="We can't send email right now. Please try again later.")
+
+
 class ForgotPasswordRequest(BaseModel):
     email: str
 
@@ -117,6 +123,7 @@ async def forgot_password(request: Request, payload: ForgotPasswordRequest, db: 
     ip = request.client.host if request.client else "unknown"
     if not await rate_limit_check(f"rl:forgot:{ip}", max_requests=5, window=3600):
         raise HTTPException(status_code=429, detail="Too many reset attempts. Try again in an hour.")
+    _require_email()
     result = await db.execute(select(User).where(User.email == payload.email))
     user = result.scalar_one_or_none()
     # Always return 204 to avoid email enumeration
@@ -148,6 +155,7 @@ async def reset_password(payload: ResetPasswordRequest, db: AsyncSession = Depen
 async def send_verification(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     if current_user.is_verified:
         raise HTTPException(status_code=400, detail="Email already verified")
+    _require_email()
     token = secrets.token_urlsafe(32)
     await cache_set(f"email_verify:{token}", str(current_user.id), ttl=86400)
     await send_verification_email(current_user.email, token)

@@ -122,7 +122,7 @@ export default function SettingsPage() {
     try {
       await api.auth.sendVerification();
       setVerificationSent(true);
-    } catch { /* ignore */ }
+    } catch (e) { window.alert(e instanceof Error ? e.message : "Couldn't send the email."); }
     finally { setSendingVerification(false); }
   };
 
