@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://10.0.0.19:8000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.curiocalc.org';
 
 export type Calculator = {
   id: string;

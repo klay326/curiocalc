@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from 'react
 import { api, type AuthUser } from './api';
 import { useTheme, type Theme, THEMES } from './theme';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://10.0.0.19:8000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.curiocalc.org';
 
 type AuthContextType = {
   user: AuthUser | null;

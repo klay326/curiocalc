@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 const BASE = 'https://curiocalc.org';
-const API  = process.env.NEXT_PUBLIC_API_URL || 'http://10.0.0.19:8000';
+const API  = process.env.NEXT_PUBLIC_API_URL || 'https://api.curiocalc.org';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

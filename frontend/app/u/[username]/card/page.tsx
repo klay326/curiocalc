@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import CollectionCardClient from './_client';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://10.0.0.19:8000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.curiocalc.org';
 
 export async function generateMetadata({
   params,

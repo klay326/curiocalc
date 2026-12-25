@@ -286,7 +286,7 @@ function StatsTab() {
       <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
         <p className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest mb-1">📧 Email Notifications</p>
         <p className="text-xs font-mono text-zinc-500">
-          Notifications go to <span className="text-zinc-300">klay.adams326@gmail.com</span> on new user registrations and calculator changes.
+          Notifications go to the <span className="text-zinc-300">NOTIFICATION_EMAIL</span> address set on the server on new user registrations and calculator changes.
           Set <span className="text-amber-400/70">SMTP_USER</span> + <span className="text-amber-400/70">SMTP_PASSWORD</span> in{' '}
           <span className="text-zinc-300">/opt/curiocalc/.env</span> then restart the backend to enable.
         </p>

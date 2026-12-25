@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://10.0.0.19:8000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.curiocalc.org';
 const SITE_URL = 'https://curiocalc.org';
 
 export async function GET() {

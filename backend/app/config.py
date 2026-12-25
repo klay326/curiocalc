@@ -47,7 +47,7 @@ class Settings(BaseSettings):
     SMTP_USER: str = ""
     SMTP_PASSWORD: str = ""
     SMTP_FROM: str = ""
-    NOTIFICATION_EMAIL: str = "klay.adams326@gmail.com"
+    NOTIFICATION_EMAIL: str = ""  # set in .env; never commit a personal address
 
     # Digest cron secret (for the /digest/send-all-cron endpoint)
     DIGEST_SECRET: str = ""

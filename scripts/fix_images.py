@@ -13,7 +13,7 @@ DATABASE_URL = os.environ.get(
     "postgresql+asyncpg://curiocalc:changeme@localhost:5432/curiocalc",
 )
 
-UA = "CurioCalc/0.1 (https://curiocalc.org; klay.adams326@gmail.com) python-httpx"
+UA = "CurioCalc/0.1 (+https://curiocalc.org) python-httpx"
 
 # Hand-curated image overrides for tricky calculators
 # Format: ("make", "model"): [url, ...]
