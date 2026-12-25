@@ -33,9 +33,12 @@ _PROSE = re.compile(
     r"|^calculators?$",
 )
 # Accessories and add-ons sold alongside calculators
+# Not listed on purpose: "touchpad" and "kbd" (names of real TI-Nspire models), the TI-2800
+# "Paperless Printer" (a two-screen calculator) and the PLT handhelds (prototype graphing calculators).
 _ACCESSORY = re.compile(
-    r"\b(?:docking|cradle|keypad|touchpad|clickpad|kbd|navigator|rechargeable|presentation link|"
-    r"viewscreen panel|wireless|calculator-based|personal learning tool|color slide|printer)\b",
+    r"\b(?:docking|cradle|keypad|clickpad|navigator|rechargeable|presentation link|"
+    r"viewscreen panel|wireless|calculator-based|personal learning tool(?! plt (?:fhh|shh|su)\d)|"
+    r"color slide|(?<!paperless )printer)\b",
     re.IGNORECASE,
 )
 # Organizers, planners, PDAs and spell-checkers
